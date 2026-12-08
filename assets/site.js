@@ -16,10 +16,16 @@
   const MSG = {
     en: {
       hi: 'Hi',
+      sample: `Hi ${CONFIG.brand}, before ordering I'd like to see handwriting samples from your other writers.
+
+My course / subject:`,
       order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\nName:\nType of work: ${t}\nPages (one side / both sides):\nPlan (writing only / all-inclusive):\nNeeded by:\nDelivery city:\n\n(Attaching photos of my content)`
     },
     hi: {
       hi: 'नमस्ते',
+      sample: `नमस्ते ${CONFIG.brand}, ऑर्डर से पहले मुझे आपके दूसरे राइटर्स की लिखाई के सैंपल देखने हैं।
+
+मेरा कोर्स / विषय:`,
       order: t => `नमस्ते ${CONFIG.brand}, मुझे ऑर्डर देना है।\n\nनाम:\nकाम का प्रकार: ${t}\nपेज (एक तरफ / दोनों तरफ):\nप्लान (सिर्फ़ लिखाई / सब कुछ शामिल):\nकब तक चाहिए:\nडिलीवरी शहर:\n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`
     }
   };
@@ -27,6 +33,7 @@
   function setOrderLinks(lang) {
     const m = MSG[lang] || MSG.en;
     document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(m.hi); });
+    document.querySelectorAll('[data-sample]').forEach(el => { el.href = waLink(m.sample); });
     document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(m.order(el.dataset.order || topic)); });
   }
   setOrderLinks(document.documentElement.lang === 'hi' ? 'hi' : 'en');
