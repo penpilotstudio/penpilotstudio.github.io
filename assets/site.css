@@ -559,7 +559,8 @@ html[lang="hi"] .site-footer h3 { font-size: 15px; letter-spacing: 0; }
   padding: 40px 0 64px;
 }
 .page-hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
-.page-hero.solo .wrap { grid-template-columns: 1fr; max-width: 860px; }
+.page-hero.solo .wrap { grid-template-columns: minmax(0, 1fr); }
+.page-hero.solo .wrap > * { max-width: 860px; }
 .page-hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 16px; letter-spacing: -.02em; }
 .page-hero h1 .hand { font-family: Caveat, Kalam, cursive; font-weight: 700; color: var(--accent); font-size: 1.15em; letter-spacing: 0; }
 .page-hero .lead { font-size: 18px; color: rgba(255, 255, 255, .8); margin: 0 0 28px; max-width: 620px; }
