@@ -717,7 +717,7 @@ html[lang="hi"] .site-footer h3 { font-size: 15px; letter-spacing: 0; }
 .enq-opts input:checked + span { border-color: var(--accent); background: #fff6e8; }
 .enq-opts input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 .enq-est { margin: 14px 0 0; min-height: 1.3em; font-size: 14px; font-weight: 600; color: #9a5a00; text-align: center; }
-.enquiry .btn-wa { margin-top: 12px; }
+.enquiry .btn-wa { margin-top: 18px; }
 .enquiry .btn-wa svg { width: 20px; height: 20px; }
 .enq-done { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #e8f9ee; color: #0f5c32; font-size: 14px; font-weight: 600; text-align: center; }
 .enq-done a { color: #0f5c32; text-decoration: underline; white-space: nowrap; }
@@ -732,3 +732,9 @@ html[lang="hi"] .site-footer h3 { font-size: 15px; letter-spacing: 0; }
 
 .side-form-link { display: block; margin-top: 10px; text-align: center; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; }
 .side-form-link:hover { text-decoration: underline; }
+
+/* Quote box (replaces the price calculator) */
+.quote-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.quote-box .quote-big { font-size: 30px; line-height: 1.15; }
+.quote-box .btn-wa { margin-top: 14px; width: 100%; }
+.quote-box .side-form-link { margin-top: 8px; }
