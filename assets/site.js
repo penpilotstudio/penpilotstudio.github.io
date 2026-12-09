@@ -98,6 +98,112 @@ My course / subject:`,
     window.PP.calcUpdate = () => update(false);
   }
 
+  // WhatsApp quick-quote form: answers become a pre-typed WhatsApp message (nothing is stored or sent anywhere else)
+  const form = document.querySelector('[data-enquiry]');
+  if (form) {
+    const isHi = () => document.documentElement.lang === 'hi';
+    const F = {
+      en: {
+        head: `Hi ${CONFIG.brand}, I'd like a quote.`, name: 'Name', work: 'Work', course: 'Course / subject', pages: 'Pages',
+        date: 'Needed by', plan: 'Plan', city: 'Delivery city', note: 'Note', est: 'Website estimate',
+        one: 'one side', both: 'both sides', writing: 'Writing only', all: 'All-inclusive', unsure: 'Not sure – please suggest',
+        photos: '(Attaching photos of my content)',
+        estLine: (p, s, n) => `Estimated ${p === 'all' ? 'total' : 'writing cost'}: ₹${n} – exact price on WhatsApp`,
+        min: m => `All-inclusive is for ${m}+ pages – below that, delivery is extra.`,
+        done: 'WhatsApp opened ✓ Now attach photos of your content and press send.', again: 'Didn’t open? Tap here'
+      },
+      hi: {
+        head: `नमस्ते ${CONFIG.brand}, मुझे कोटेशन चाहिए।`, name: 'नाम', work: 'काम', course: 'कोर्स / विषय', pages: 'पेज',
+        date: 'कब तक चाहिए', plan: 'प्लान', city: 'डिलीवरी शहर', note: 'नोट', est: 'वेबसाइट पर अनुमान',
+        one: 'एक तरफ', both: 'दोनों तरफ', writing: 'सिर्फ़ लिखाई', all: 'सब कुछ शामिल', unsure: 'पता नहीं – आप बताइए',
+        photos: '(कंटेंट की फोटो साथ में भेज रहे हैं)',
+        estLine: (p, s, n) => `अनुमानित ${p === 'all' ? 'कुल खर्च' : 'लिखाई का खर्च'}: ₹${n} – पक्की कीमत WhatsApp पर`,
+        min: m => `सब-कुछ-शामिल प्लान ${m}+ पेज पर है – इससे कम पर डिलीवरी अलग से।`,
+        done: 'WhatsApp खुल गया ✓ अब कंटेंट की फोटो लगाकर send दबाएँ।', again: 'नहीं खुला? यहाँ दबाएँ'
+      }
+    };
+    const el = n => form.elements[n];
+    const val = n => (el(n).value || '').trim();
+    const radio = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    const est = form.querySelector('.enq-est');
+    const done = form.querySelector('.enq-done');
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    el('date').min = today;
+    const pageCount = () => Math.max(0, Math.min(999, parseInt(val('pages'), 10) || 0));
+    const estimate = () => {
+      const plan = radio('plan'), side = radio('side') === 'both' ? 1 : 0, n = pageCount();
+      return n && CONFIG.price[plan] ? n * CONFIG.price[plan][side] : 0;
+    };
+    const showEst = () => {
+      const T = F[isHi() ? 'hi' : 'en'], total = estimate(), plan = radio('plan');
+      let txt = total ? T.estLine(plan, radio('side'), total.toLocaleString('en-IN')) : '';
+      if (plan === 'all' && pageCount() && pageCount() < CONFIG.allMinPages) txt += (txt ? ' · ' : '') + T.min(CONFIG.allMinPages);
+      est.textContent = txt;
+    };
+    const fmtDate = d => {
+      if (!d) return '';
+      const [y, m, day] = d.split('-').map(Number);
+      return new Date(y, m - 1, day).toLocaleDateString(isHi() ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+    const message = () => {
+      const T = F[isHi() ? 'hi' : 'en'];
+      const work = el('work'), plan = radio('plan'), total = estimate();
+      const rows = [
+        [T.name, val('name')],
+        [T.work, work.value ? work.options[work.selectedIndex].text : ''],
+        [T.course, val('course')],
+        [T.pages, pageCount() ? `${pageCount()} (${T[radio('side')]})` : ''],
+        [T.plan, T[plan]],
+        [T.date, fmtDate(val('date'))],
+        [T.city, val('city')],
+        [T.note, val('note')],
+        [T.est, total ? '₹' + total.toLocaleString('en-IN') : '']
+      ].filter(r => r[1]).map(r => `${r[0]}: ${r[1]}`);
+      return `${T.head}\n\n${rows.join('\n')}\n\n${T.photos}`;
+    };
+    form.addEventListener('input', e => {
+      if (e.target.name) e.target.dataset.touched = '1';
+      done.hidden = true;
+      showEst();
+    });
+    form.addEventListener('change', showEst);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      el('name').value = val('name');
+      if (!form.reportValidity()) return;
+      const T = F[isHi() ? 'hi' : 'en'];
+      const link = waLink(message());
+      const win = window.open(link, '_blank');
+      if (win) win.opener = null;
+      done.replaceChildren(T.done + ' ');
+      const a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.again;
+      done.append(a);
+      done.hidden = false;
+      if (!win) location.href = link;
+    });
+    // On the pricing page, copy the calculator's choices into the form until the visitor edits those fields
+    if (calc) {
+      const sync = () => {
+        const pages = calc.querySelector('input[type="number"]').value;
+        if (!el('pages').dataset.touched) el('pages').value = pages;
+        [['plan', 'plan'], ['side', 'side']].forEach(([from, to]) => {
+          const v = calc.querySelector(`input[name="${from}"]:checked`).value;
+          const target = form.querySelector(`input[name="${to}"][value="${v}"]`);
+          if (target && !form.querySelector(`input[name="${to}"][data-touched]`)) target.checked = true;
+        });
+        showEst();
+      };
+      calc.addEventListener('input', sync);
+      calc.addEventListener('change', sync);
+      sync();
+    }
+    // Home page language toggle: swap placeholders and refresh the estimate text
+    const enPh = [...form.querySelectorAll('[data-ph-hi]')].map(i => [i, i.placeholder]);
+    window.PP.formLang = () => { enPh.forEach(([i, ph]) => { i.placeholder = isHi() ? i.dataset.phHi : ph; }); showEst(); };
+    showEst();
+  }
+
   // Reveal on scroll
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const groups = '.grid-4 > *, .steps > *, .price-card, .why > *, .faq details, .footer-grid > *, .offers > *, .gallery > *, .link-grid > *';
