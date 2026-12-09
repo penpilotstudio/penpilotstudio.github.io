@@ -225,7 +225,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=89b5f1f9">
+  <link rel="stylesheet" href="/assets/site.css?v=df6ac497">
 </head>
 <body>
   <header class="site-header">
@@ -255,7 +255,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
               Send your task on WhatsApp
             </a>
-            <a class="btn btn-outline" href="#how">How it works</a>
+            <a class="btn btn-outline" href="#order">Free quote form</a>
           </div>
           <ul class="trust">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free quote, pay after you agree</li>
@@ -330,7 +330,7 @@
         <div class="section-head">
           <span class="eyebrow">How it works</span>
           <h2>Four simple steps</h2>
-          <p>No sign-up, no forms. Everything happens on WhatsApp.</p>
+          <p>No sign-up needed. Everything happens on WhatsApp.</p>
         </div>
         <div class="steps">
           <div class="step"><h3>Send photos</h3><p>WhatsApp us clear photos of your content and any format you want followed.</p></div>
@@ -505,7 +505,7 @@
         <div class="order-info">
           <span class="eyebrow">Place an order</span>
           <h2>Send your task on WhatsApp</h2>
-          <p>Message us with photos of your task. We'll reply with a quote and a delivery date.</p>
+          <p>Fill the quick form – WhatsApp opens with your details already typed. Attach photos of your task and we'll reply with a quote and a delivery date.</p>
           <ul class="checklist">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Take photos in good light so every word is readable</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Include a sample page if your college has a fixed format</li>
@@ -513,21 +513,33 @@
           </ul>
         </div>
 
-        <div class="order-card">
-          <h3>What to send us</h3>
-          <ol class="wa-list">
-            <li>Your name</li>
-            <li>Type of work – fair copy, practical file, notes or project</li>
-            <li>When you need it by</li>
-            <li>Page count, pen colour, diagrams</li>
-            <li>Clear photos of your task</li>
-          </ol>
-          <a class="btn btn-wa" data-order href="#" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-            Send on WhatsApp
-          </a>
-          <p class="fine">Free to ask. You'll receive a quote before any payment.</p>
-        </div>
+        <!--pp:enquiry-->
+    <form class="order-card enquiry" data-enquiry autocomplete="on">
+          <h3>Quick quote form</h3>
+          <div class="enq-grid">
+            <label class="enq-field"><span>Your name <b class="req" aria-hidden="true">*</b></span><input name="name" required maxlength="60" autocomplete="given-name" placeholder="e.g. Rahul" data-ph-hi="जैसे राहुल"></label>
+            <label class="enq-field"><span>Delivery city</span><input name="city" maxlength="60" autocomplete="address-level2" placeholder="e.g. Meerut" data-ph-hi="जैसे मेरठ"></label>
+            <label class="enq-field full"><span>Type of work <b class="req" aria-hidden="true">*</b></span><select name="work" required><option value="">Choose…</option><option value="practical">Practical file / lab record</option><option value="notes">Handwritten notes</option><option value="assignment">Assignment (my content)</option><option value="fair">Fair copy / notebook</option><option value="project">Project file</option><option value="other">Something else</option></select></label>
+            <label class="enq-field full"><span>Course / class & subject</span><input name="course" maxlength="80" placeholder="e.g. B.Pharm 2nd sem – Pharmaceutics" data-ph-hi="जैसे B.Pharm 2nd sem – Pharmaceutics"></label>
+            <label class="enq-field pair"><span>Approx. pages</span><input name="pages" type="number" min="1" max="999" inputmode="numeric" placeholder="e.g. 30" data-ph-hi="जैसे 30"></label>
+            <label class="enq-field pair"><span>Needed by</span><input name="date" type="date"></label>
+            <fieldset class="enq-field full enq-opts"><legend>Writing on</legend>
+              <label><input type="radio" name="side" value="one" checked><span>One side</span></label>
+              <label><input type="radio" name="side" value="both"><span>Both sides</span></label>
+            </fieldset>
+            <fieldset class="enq-field full enq-opts"><legend>Plan</legend>
+              <label><input type="radio" name="plan" value="writing"><span>Writing only</span></label>
+              <label><input type="radio" name="plan" value="all"><span>All-inclusive</span></label>
+              <label><input type="radio" name="plan" value="unsure" checked><span>Not sure</span></label>
+            </fieldset>
+            <label class="enq-field full"><span>Anything else?</span><input name="note" maxlength="200" placeholder="Pen colour, college format, urgent…" data-ph-hi="पेन का रंग, कॉलेज फॉर्मेट, जल्दी चाहिए…"></label>
+          </div>
+          <p class="enq-est" aria-live="polite"></p>
+          <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Send on WhatsApp</button>
+          <p class="fine">Nothing is saved on this website – your details go only to our WhatsApp.</p>
+          <p class="enq-done" role="status" hidden></p>
+        </form>
+    <!--/pp:enquiry-->
       </div>
     </section>
 
@@ -620,7 +632,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
   </a>
 
-  <script src="/assets/site.js?v=89b5f1f9"></script>
+  <script src="/assets/site.js?v=df6ac497"></script>
   <script>
     // Hindi translations, keyed by the English text on the page
     const HI = {
@@ -720,6 +732,30 @@
       "See all sample pages →": "सभी सैंपल पेज देखें →",
       "These pages are by one of our writers. We have several writers, each with a different handwriting. Don’t like this style? Ask on WhatsApp first – we’ll send photos of our other writers’ handwriting so you can choose before you order.": "ये पेज हमारे एक राइटर के लिखे हैं। हमारे पास कई राइटर हैं, सबकी लिखाई अलग है। यह लिखाई पसंद नहीं आई? पहले WhatsApp पर पूछ लें – हम दूसरे राइटर्स की लिखाई की फोटो भेज देंगे, ताकि ऑर्डर से पहले आप खुद चुन सकें।",
       "Ask for more handwriting samples →": "और लिखाई के सैंपल मँगवाएँ →",
+      "Free quote": "फ्री कोटेशन",
+      "Get your quote in 1 minute": "1 मिनट में कीमत जानें",
+      "Fill this in and tap Send. WhatsApp opens with your details already typed – just attach photos of your content and send.": "ये भरकर Send दबाएँ। WhatsApp आपकी डिटेल्स के साथ खुल जाएगा – बस कंटेंट की फोटो लगाकर भेज दें।",
+      "Quick quote form": "फटाफट कोटेशन फॉर्म",
+      "Your name": "आपका नाम",
+      "Type of work": "काम का प्रकार",
+      "Choose…": "चुनें…",
+      "Course / class & subject": "कोर्स / क्लास और विषय",
+      "Approx. pages": "लगभग कितने पेज",
+      "Needed by": "कब तक चाहिए",
+      "Not sure": "पता नहीं",
+      "Delivery city": "डिलीवरी शहर",
+      "Anything else?": "और कुछ?",
+      "Send on WhatsApp": "WhatsApp पर भेजें",
+      "Nothing is saved on this website – your details go only to our WhatsApp.": "इस वेबसाइट पर कुछ सेव नहीं होता – डिटेल्स सिर्फ़ हमारे WhatsApp पर जाती हैं।",
+      "No sign-up, no payment to ask": "कोई साइन-अप नहीं, पूछने का कोई पैसा नहीं",
+      "Exact price and delivery date on WhatsApp": "पक्की कीमत और डिलीवरी की तारीख WhatsApp पर",
+      "Pay only after you accept the quote": "कोटेशन मंज़ूर करने के बाद ही पेमेंट",
+      "Practical file / lab record": "प्रैक्टिकल फाइल / लैब रिकॉर्ड",
+      "Assignment (my content)": "असाइनमेंट (मेरा कंटेंट)",
+      "Fair copy / notebook": "फेयर कॉपी / नोटबुक",
+      "Project file": "प्रोजेक्ट फाइल",
+      "Something else": "कुछ और",
+      "Free quote form": "फ्री कोटेशन फॉर्म",
       // pp:hi-end
       'Services': 'सर्विसेज़',
       'How it works': 'कैसे काम करता है',
@@ -765,7 +801,7 @@
       'Formatting and design for project files and presentations, using your content.':
         'आपके कंटेंट से प्रोजेक्ट फाइल और प्रेज़ेंटेशन की फॉर्मेटिंग और डिज़ाइन।',
       'Four simple steps': 'चार आसान स्टेप',
-      'No sign-up, no forms. Everything happens on WhatsApp.': 'न साइन-अप, न फॉर्म। सब कुछ WhatsApp पर।',
+      'No sign-up needed. Everything happens on WhatsApp.': 'कोई साइन-अप नहीं। सब कुछ WhatsApp पर।',
       'Send photos': 'फोटो भेजें',
       'WhatsApp us clear photos of your content and any format you want followed.':
         'WhatsApp पर अपने कंटेंट और फॉर्मेट की साफ़ फोटो भेजें।',
@@ -788,8 +824,8 @@
       'Your files stay private': 'आपकी फाइलें सुरक्षित',
       'Photos you send are used only to complete your order.':
         'आपकी भेजी फोटो सिर्फ़ आपका ऑर्डर पूरा करने के लिए इस्तेमाल होती हैं।',
-      "Message us with photos of your task. We'll reply with a quote and a delivery date.":
-        'अपने काम की फोटो के साथ मैसेज करें। हम कीमत और डिलीवरी की तारीख बताएंगे।',
+      "Fill the quick form – WhatsApp opens with your details already typed. Attach photos of your task and we'll reply with a quote and a delivery date.":
+        'छोटा सा फॉर्म भरें – WhatsApp आपकी डिटेल्स के साथ खुल जाएगा। काम की फोटो लगाकर भेजें, हम कीमत और डिलीवरी की तारीख बताएंगे।',
       'Take photos in good light so every word is readable': 'अच्छी रोशनी में फोटो लें ताकि हर शब्द पढ़ा जा सके',
       'Include a sample page if your college has a fixed format': 'अगर कॉलेज का फिक्स फॉर्मेट है तो एक सैंपल पेज भी भेजें',
       'Mention page count, pen colour and any diagrams': 'पेज की संख्या, पेन का रंग और डायग्राम ज़रूर बताएं',
@@ -907,6 +943,7 @@
       document.title = TEXT[lang].title;
       PP.setOrderLinks(lang);
       if (PP.calcUpdate) PP.calcUpdate();
+      if (PP.formLang) PP.formLang();
       document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
       try { localStorage.setItem('lang', lang); } catch (e) {}
     }
