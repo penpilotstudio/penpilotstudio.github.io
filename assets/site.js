@@ -16,14 +16,14 @@
       sample: `Hi ${CONFIG.brand}, before ordering I'd like to see handwriting samples from your other writers.
 
 My course / subject:`,
-      order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\nName:\nType of work: ${t}\nPages (one side / both sides):\nPlan (writing only / all-inclusive):\nNeeded by:\nDelivery city:\n\n(Attaching photos of my content)`
+      order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\n• Name: \n• Type of work: ${t}\n• Pages (one side / both sides): \n• Plan (writing only / all-inclusive): \n• Needed by: \n• Delivery city: \n\n(Attaching photos of my content)`
     },
     hi: {
       hi: 'नमस्ते',
       sample: `नमस्ते ${CONFIG.brand}, ऑर्डर से पहले मुझे आपके दूसरे राइटर्स की लिखाई के सैंपल देखने हैं।
 
 मेरा कोर्स / विषय:`,
-      order: t => `नमस्ते ${CONFIG.brand}, मुझे ऑर्डर देना है।\n\nनाम:\nकाम का प्रकार: ${t}\nपेज (एक तरफ / दोनों तरफ):\nप्लान (सिर्फ़ लिखाई / सब कुछ शामिल):\nकब तक चाहिए:\nडिलीवरी शहर:\n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`
+      order: t => `नमस्ते ${CONFIG.brand}, मुझे ऑर्डर देना है।\n\n• नाम: \n• काम का प्रकार: ${t}\n• पेज (एक तरफ / दोनों तरफ): \n• प्लान (सिर्फ़ लिखाई / सब कुछ शामिल): \n• कब तक चाहिए: \n• डिलीवरी शहर: \n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`
     }
   };
 
@@ -102,7 +102,7 @@ My course / subject:`,
         [T.date, fmtDate(val('date'))],
         [T.city, val('city')],
         [T.note, val('note')]
-      ].filter(r => r[1]).map(r => `${r[0]}: ${r[1]}`);
+      ].filter(r => r[1]).map(r => `• *${r[0]}:* ${r[1]}`);
       return `${T.head}\n\n${rows.join('\n')}\n\n${T.photos}`;
     };
     form.addEventListener('input', e => {
