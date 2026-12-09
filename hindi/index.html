@@ -154,7 +154,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=89b5f1f9">
+  <link rel="stylesheet" href="/assets/site.css?v=df6ac497">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-topic="प्रैक्टिकल फाइल / नोट्स">
@@ -273,6 +273,41 @@
         <p class="courses"><a href="/samples/">सभी सैंपल देखें →</a></p>
       </div>
     </section>
+    <section class="section" id="quote">
+      <div class="wrap order-wrap">
+        <div class="order-info">
+          <span class="eyebrow">फ्री कोटेशन</span>
+          <h2>1 मिनट में कीमत जानें</h2>
+          <p>ये भरकर Send दबाएँ। WhatsApp आपकी डिटेल्स के साथ खुल जाएगा – बस कंटेंट की फोटो लगाकर भेज दें।</p>
+          <ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>कोई साइन-अप नहीं, पूछने का कोई पैसा नहीं</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>पक्की कीमत और डिलीवरी की तारीख WhatsApp पर</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>कोटेशन मंज़ूर करने के बाद ही पेमेंट</li></ul>
+        </div>
+        <form class="order-card enquiry" data-enquiry autocomplete="on">
+          <h3>फटाफट कोटेशन फॉर्म</h3>
+          <div class="enq-grid">
+            <label class="enq-field"><span>आपका नाम <b class="req" aria-hidden="true">*</b></span><input name="name" required maxlength="60" autocomplete="given-name" placeholder="जैसे राहुल"></label>
+            <label class="enq-field"><span>डिलीवरी शहर</span><input name="city" maxlength="60" autocomplete="address-level2" placeholder="जैसे मेरठ"></label>
+            <label class="enq-field full"><span>काम का प्रकार <b class="req" aria-hidden="true">*</b></span><select name="work" required><option value="">चुनें…</option><option value="practical">प्रैक्टिकल फाइल / लैब रिकॉर्ड</option><option value="notes">हाथ से लिखे नोट्स</option><option value="assignment">असाइनमेंट (मेरा कंटेंट)</option><option value="fair">फेयर कॉपी / नोटबुक</option><option value="project">प्रोजेक्ट फाइल</option><option value="other">कुछ और</option></select></label>
+            <label class="enq-field full"><span>कोर्स / क्लास और विषय</span><input name="course" maxlength="80" placeholder="जैसे B.Pharm 2nd sem – Pharmaceutics"></label>
+            <label class="enq-field pair"><span>लगभग कितने पेज</span><input name="pages" type="number" min="1" max="999" inputmode="numeric" placeholder="जैसे 30"></label>
+            <label class="enq-field pair"><span>कब तक चाहिए</span><input name="date" type="date"></label>
+            <fieldset class="enq-field full enq-opts"><legend>लिखाई</legend>
+              <label><input type="radio" name="side" value="one" checked><span>एक तरफ</span></label>
+              <label><input type="radio" name="side" value="both"><span>दोनों तरफ</span></label>
+            </fieldset>
+            <fieldset class="enq-field full enq-opts"><legend>प्लान</legend>
+              <label><input type="radio" name="plan" value="writing"><span>सिर्फ़ लिखाई</span></label>
+              <label><input type="radio" name="plan" value="all"><span>सब कुछ शामिल</span></label>
+              <label><input type="radio" name="plan" value="unsure" checked><span>पता नहीं</span></label>
+            </fieldset>
+            <label class="enq-field full"><span>और कुछ?</span><input name="note" maxlength="200" placeholder="पेन का रंग, कॉलेज फॉर्मेट, जल्दी चाहिए…"></label>
+          </div>
+          <p class="enq-est" aria-live="polite"></p>
+          <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp पर भेजें</button>
+          <p class="fine">इस वेबसाइट पर कुछ सेव नहीं होता – डिटेल्स सिर्फ़ हमारे WhatsApp पर जाती हैं।</p>
+          <p class="enq-done" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
 
     <section class="section soft" id="faq">
       <div class="wrap">
@@ -342,6 +377,6 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
   </a>
 
-  <script src="/assets/site.js?v=89b5f1f9" defer></script>
+  <script src="/assets/site.js?v=df6ac497" defer></script>
 </body>
 </html>
