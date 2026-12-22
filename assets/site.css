@@ -801,3 +801,17 @@ html[lang="hi"] .site-footer h3 { font-size: 15px; letter-spacing: 0; }
   .dl-thumbs { gap: 6px; }
   .dl-btns .btn-primary { flex: 1; }
 }
+
+/* Hiring: city boxes */
+.city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.city-card { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.city-card strong { font-size: 16px; }
+.city-card span { font-size: 12.5px; color: var(--muted); }
+.city-card strong::after { content: " →"; color: var(--accent-dark); opacity: 0; transition: opacity .2s; }
+.city-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+.city-card:hover strong::after { opacity: 1; }
+.city-card.is-current { border-color: var(--accent); background: #fff6e8; }
+.section.soft .city-card { background: #fff; }
+@media (max-width: 520px) { .city-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .city-card { padding: 12px; } }
+.city-region { margin: 28px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.city-region:first-child { margin-top: 0; }

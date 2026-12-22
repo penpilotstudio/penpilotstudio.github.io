@@ -13,7 +13,7 @@
   const MSG = {
     en: {
       hi: `Hi ${CONFIG.brand} 👋 I'd like a free quote for handwritten work.\n\n• *Name:* \n• *Work (practical file / notes / assignment / fair copy):* \n• *Course & subject:* \n• *Approx. pages:* \n• *Needed by:* \n• *Delivery city:* \n\n(I'll attach photos of my content)`,
-      job: `Hi ${CONFIG.brand} 👋 I want to apply as a handwriting writer in Bangalore.\n\n• *Name:* \n• *Area in Bangalore:* \n• *Age:* \n• *Languages I can write:* \n• *Part-time / full-time:* \n\n(I'll attach a photo of one page of my handwriting)`,
+      job: c => `Hi ${CONFIG.brand} 👋 I want to apply as a handwriting writer${c ? ' in ' + c : ''}.\n\n• *Name:* \n• *${c ? 'Area in ' + c : 'City & area'}:* \n• *Age:* \n• *Languages I can write:* \n• *Part-time / full-time:* \n\n(I'll attach a photo of one page of my handwriting)`,
       sample: `Hi ${CONFIG.brand}, before ordering I'd like to see handwriting samples from your other writers.
 
 My course / subject:`,
@@ -30,7 +30,8 @@ My course / subject:`,
 
   function setOrderLinks(lang) {
     const m = MSG[lang] || MSG.en;
-    const greet = topic.startsWith('Writer job') ? MSG.en.job : m.hi;
+    const jobCity = topic.startsWith('Writer job – ') ? topic.slice(13).replace('India', '') : null;
+    const greet = topic.startsWith('Writer job') ? MSG.en.job(jobCity) : m.hi;
     document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(greet); });
     document.querySelectorAll('[data-sample]').forEach(el => { el.href = waLink(m.sample); });
     document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(m.order(el.dataset.order || topic)); });
@@ -152,15 +153,17 @@ My course / subject:`,
       e.preventDefault();
       apply.elements.name.value = v('name');
       apply.elements.area.value = v('area');
+      if (apply.elements.city) apply.elements.city.value = v('city');
+      const city = apply.dataset.city || v('city');
       checkLangs();
       if (!apply.reportValidity()) return;
       const rows = [
-        ['Name', v('name')], ['Area', v('area') + ', Bangalore'], ['Age', v('age')],
+        ['Name', v('name')], ['Area', v('area') + ', ' + city], ['Age', v('age')],
         ['Languages', boxes.filter(b => b.checked).map(b => b.value).join(', ')],
         ['Time', pick('time')], ['Pages per day', v('pages')], ['Experience', pick('exp')],
         ['Studying / work', v('edu')], ['Note', v('note')]
       ].filter(r => r[1]).map(r => `• *${r[0]}:* ${r[1]}`);
-      const link = waLink(`Hi ${CONFIG.brand}, I want to apply as a handwriting writer in Bangalore.\n\n${rows.join('\n')}\n\n(Attaching a photo of one page of my handwriting)`);
+      const link = waLink(`Hi ${CONFIG.brand}, I want to apply as a handwriting writer in ${city}.\n\n${rows.join('\n')}\n\n(Attaching a photo of one page of my handwriting)`);
       const win = window.open(link, '_blank');
       if (win) win.opener = null;
       done.replaceChildren('WhatsApp opened ✓ Now attach a photo of your handwriting and press send. ');
