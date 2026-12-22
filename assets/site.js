@@ -12,14 +12,15 @@
 
   const MSG = {
     en: {
-      hi: 'Hi',
+      hi: `Hi ${CONFIG.brand} 👋 I'd like a free quote for handwritten work.\n\n• *Name:* \n• *Work (practical file / notes / assignment / fair copy):* \n• *Course & subject:* \n• *Approx. pages:* \n• *Needed by:* \n• *Delivery city:* \n\n(I'll attach photos of my content)`,
+      job: `Hi ${CONFIG.brand} 👋 I want to apply as a handwriting writer in Bangalore.\n\n• *Name:* \n• *Area in Bangalore:* \n• *Age:* \n• *Languages I can write:* \n• *Part-time / full-time:* \n\n(I'll attach a photo of one page of my handwriting)`,
       sample: `Hi ${CONFIG.brand}, before ordering I'd like to see handwriting samples from your other writers.
 
 My course / subject:`,
       order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\n• Name: \n• Type of work: ${t}\n• Pages (one side / both sides): \n• Plan (writing only / all-inclusive): \n• Needed by: \n• Delivery city: \n\n(Attaching photos of my content)`
     },
     hi: {
-      hi: 'नमस्ते',
+      hi: `नमस्ते ${CONFIG.brand} 👋 मुझे हाथ से लिखाई के काम का फ्री कोटेशन चाहिए।\n\n• *नाम:* \n• *काम (प्रैक्टिकल फाइल / नोट्स / असाइनमेंट / फेयर कॉपी):* \n• *कोर्स और विषय:* \n• *लगभग पेज:* \n• *कब तक चाहिए:* \n• *डिलीवरी शहर:* \n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`,
       sample: `नमस्ते ${CONFIG.brand}, ऑर्डर से पहले मुझे आपके दूसरे राइटर्स की लिखाई के सैंपल देखने हैं।
 
 मेरा कोर्स / विषय:`,
@@ -29,7 +30,8 @@ My course / subject:`,
 
   function setOrderLinks(lang) {
     const m = MSG[lang] || MSG.en;
-    document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(m.hi); });
+    const greet = topic.startsWith('Writer job') ? MSG.en.job : m.hi;
+    document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(greet); });
     document.querySelectorAll('[data-sample]').forEach(el => { el.href = waLink(m.sample); });
     document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(m.order(el.dataset.order || topic)); });
   }
@@ -112,6 +114,7 @@ My course / subject:`,
     form.addEventListener('submit', e => {
       e.preventDefault();
       el('name').value = val('name');
+      el('city').value = val('city');
       if (!form.reportValidity()) return;
       const T = F[isHi() ? 'hi' : 'en'];
       const link = waLink(message());
@@ -127,6 +130,46 @@ My course / subject:`,
     // Home page language toggle: swap placeholders
     const enPh = [...form.querySelectorAll('[data-ph-hi]')].map(i => [i, i.placeholder]);
     window.PP.formLang = () => { enPh.forEach(([i, ph]) => { i.placeholder = isHi() ? i.dataset.phHi : ph; }); };
+  }
+
+  // Writer application form (We're hiring page): answers become a WhatsApp message, nothing is stored
+  const apply = document.querySelector('[data-apply]');
+  if (apply) {
+    const v = n => (apply.elements[n].value || '').trim();
+    const pick = n => (apply.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+    const langs = apply.querySelector('[data-need-one]');
+    const boxes = [...langs.querySelectorAll('input[type="checkbox"]')];
+    const checkLangs = () => {
+      const ok = boxes.some(b => b.checked);
+      boxes[0].setCustomValidity(ok ? '' : 'Please choose at least one language.');
+      return ok;
+    };
+    boxes.forEach(b => b.addEventListener('change', checkLangs));
+    checkLangs();
+    const done = apply.querySelector('.enq-done');
+    apply.addEventListener('input', () => { done.hidden = true; });
+    apply.addEventListener('submit', e => {
+      e.preventDefault();
+      apply.elements.name.value = v('name');
+      apply.elements.area.value = v('area');
+      checkLangs();
+      if (!apply.reportValidity()) return;
+      const rows = [
+        ['Name', v('name')], ['Area', v('area') + ', Bangalore'], ['Age', v('age')],
+        ['Languages', boxes.filter(b => b.checked).map(b => b.value).join(', ')],
+        ['Time', pick('time')], ['Pages per day', v('pages')], ['Experience', pick('exp')],
+        ['Studying / work', v('edu')], ['Note', v('note')]
+      ].filter(r => r[1]).map(r => `• *${r[0]}:* ${r[1]}`);
+      const link = waLink(`Hi ${CONFIG.brand}, I want to apply as a handwriting writer in Bangalore.\n\n${rows.join('\n')}\n\n(Attaching a photo of one page of my handwriting)`);
+      const win = window.open(link, '_blank');
+      if (win) win.opener = null;
+      done.replaceChildren('WhatsApp opened ✓ Now attach a photo of your handwriting and press send. ');
+      const a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Didn’t open? Tap here';
+      done.append(a);
+      done.hidden = false;
+      if (!win) location.href = link;
+    });
   }
 
   // Reveal on scroll
