@@ -19,6 +19,10 @@
 - Handwritten assignments (customer's own content): https://penpilotstudio.github.io/handwritten-assignment/
 - Fair copy / notebook writing: https://penpilotstudio.github.io/fair-copy-writing/
 - Handwritten project files: https://penpilotstudio.github.io/project-file/
+- Hand-drawn charts & architecture sheets (school charts, B.Arch / interior design sheets, engineering drawing sheets – from the customer's design): https://penpilotstudio.github.io/chart-architecture-sheets/
+- PPT & presentation making from the customer's content (editable PPT + PDF): https://penpilotstudio.github.io/ppt-presentation-making/
+- Typing service – handwritten notes or photos typed in Word / PDF, English & Hindi: https://penpilotstudio.github.io/typing-service/
+- Online assignment & report typing and formatting (customer's content, Word / PDF ready to upload; no answers, no online tests): https://penpilotstudio.github.io/assignment-typing-formatting/
 - Pricing & offers: https://penpilotstudio.github.io/pricing/
 - Real sample pages and free PDF downloads (Class 12 Maths lab activities, Class 12 Physics activity + practical files, Basic Electrical Engineering file, a hand-drawn chart): https://penpilotstudio.github.io/samples/
 - Practical file format guide: https://penpilotstudio.github.io/practical-file-format/
