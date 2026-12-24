@@ -17,24 +17,28 @@
       sample: `Hi ${CONFIG.brand}, before ordering I'd like to see handwriting samples from your other writers.
 
 My course / subject:`,
-      order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\n• Name: \n• Type of work: ${t}\n• Pages (one side / both sides): \n• Plan (writing only / all-inclusive): \n• Needed by: \n• Delivery city: \n\n(Attaching photos of my content)`
+      order: t => `Hi ${CONFIG.brand}, I'd like to place an order.\n\n• Name: \n• Type of work: ${t}\n• Pages (one side / both sides): \n• Plan (writing only / all-inclusive): \n• Needed by: \n• Delivery city: \n\n(Attaching photos of my content)`,
+      digi: t => `Hi ${CONFIG.brand} 👋 I'd like a free quote for ${t}.\n\n• *Name:* \n• *Course & subject:* \n• *Pages / slides:* \n• *Needed by:* \n\n(I'll attach my content and any format / guidelines)`
     },
     hi: {
       hi: `नमस्ते ${CONFIG.brand} 👋 मुझे हाथ से लिखाई के काम का फ्री कोटेशन चाहिए।\n\n• *नाम:* \n• *काम (प्रैक्टिकल फाइल / नोट्स / असाइनमेंट / फेयर कॉपी):* \n• *कोर्स और विषय:* \n• *लगभग पेज:* \n• *कब तक चाहिए:* \n• *डिलीवरी शहर:* \n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`,
       sample: `नमस्ते ${CONFIG.brand}, ऑर्डर से पहले मुझे आपके दूसरे राइटर्स की लिखाई के सैंपल देखने हैं।
 
 मेरा कोर्स / विषय:`,
-      order: t => `नमस्ते ${CONFIG.brand}, मुझे ऑर्डर देना है।\n\n• नाम: \n• काम का प्रकार: ${t}\n• पेज (एक तरफ / दोनों तरफ): \n• प्लान (सिर्फ़ लिखाई / सब कुछ शामिल): \n• कब तक चाहिए: \n• डिलीवरी शहर: \n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`
+      order: t => `नमस्ते ${CONFIG.brand}, मुझे ऑर्डर देना है।\n\n• नाम: \n• काम का प्रकार: ${t}\n• पेज (एक तरफ / दोनों तरफ): \n• प्लान (सिर्फ़ लिखाई / सब कुछ शामिल): \n• कब तक चाहिए: \n• डिलीवरी शहर: \n\n(कंटेंट की फोटो साथ में भेज रहे हैं)`,
+      digi: t => `नमस्ते ${CONFIG.brand} 👋 मुझे ${t} का फ्री कोटेशन चाहिए।\n\n• *नाम:* \n• *कोर्स और विषय:* \n• *पेज / स्लाइड:* \n• *कब तक चाहिए:* \n\n(कंटेंट और फॉर्मेट / गाइडलाइन साथ में भेज रहे हैं)`
     }
   };
 
   function setOrderLinks(lang) {
     const m = MSG[lang] || MSG.en;
     const jobCity = topic.startsWith('Writer job – ') ? topic.slice(13).replace('India', '') : null;
-    const greet = topic.startsWith('Writer job') ? MSG.en.job(jobCity) : m.hi;
+    // typed / digital services (no handwriting, no delivery) get their own message
+    const digi = ['PPT / presentation', 'Typing (Word / PDF)', 'Assignment / report typing & formatting'].includes(topic);
+    const greet = topic.startsWith('Writer job') ? MSG.en.job(jobCity) : digi ? m.digi(topic) : m.hi;
     document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(greet); });
     document.querySelectorAll('[data-sample]').forEach(el => { el.href = waLink(m.sample); });
-    document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(m.order(el.dataset.order || topic)); });
+    document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(digi && !el.dataset.order ? m.digi(topic) : m.order(el.dataset.order || topic)); });
   }
   setOrderLinks(document.documentElement.lang === 'hi' ? 'hi' : 'en');
   window.PP = { CONFIG, waLink, setOrderLinks };
@@ -100,10 +104,10 @@ My course / subject:`,
         [T.name, val('name')],
         [T.work, work.value ? work.options[work.selectedIndex].text : ''],
         [T.course, val('course')],
-        [T.pages, pageCount() ? `${pageCount()} (${T[radio('side')]})` : ''],
+        [T.pages, pageCount() ? pageCount() + (radio('side') ? ` (${T[radio('side')]})` : '') : ''],
         [T.plan, T[plan]],
         [T.date, fmtDate(val('date'))],
-        [T.city, val('city')],
+        [form.elements.side ? T.city : (isHi() ? 'शहर' : 'City'), val('city')],
         [T.note, val('note')]
       ].filter(r => r[1]).map(r => `• *${r[0]}:* ${r[1]}`);
       return `${T.head}\n\n${rows.join('\n')}\n\n${T.photos}`;
