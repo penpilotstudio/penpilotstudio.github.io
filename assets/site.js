@@ -36,7 +36,10 @@ My course / subject:`,
     // typed / digital services (no handwriting, no delivery) get their own message
     const digi = ['PPT / presentation', 'Typing (Word / PDF)', 'Assignment / report typing & formatting'].includes(topic);
     const greet = topic.startsWith('Writer job') ? MSG.en.job(jobCity) : digi ? m.digi(topic) : m.hi;
-    document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(greet); });
+    // While the "Hiring closed" note is on the page, the floating button's message starts with it too
+    const closed = document.querySelector('.wa-note')
+      ? '*Hiring closed.* If you are a writer, please don’t message.\n*भर्ती बंद है।* अगर आप राइटर हैं तो कृपया मैसेज न करें।\n\n' : '';
+    document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(closed + greet); });
     document.querySelectorAll('[data-sample]').forEach(el => { el.href = waLink(m.sample); });
     document.querySelectorAll('[data-order]').forEach(el => { el.href = waLink(digi && !el.dataset.order ? m.digi(topic) : m.order(el.dataset.order || topic)); });
   }
