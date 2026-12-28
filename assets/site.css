@@ -832,6 +832,9 @@ html[lang="hi"] .site-footer h3 { font-size: 15px; letter-spacing: 0; }
   font-size: 12.5px; line-height: 1.35;
   z-index: 39;
 }
-.wa-note strong { display: block; color: #b42318; }
+.wa-note::before { content: "Hiring closed"; display: block; font-weight: 700; color: #b42318; }
+.wa-note::after { content: "Writers, please don’t message."; }
+html[lang="hi"] .wa-note::before { content: "भर्ती बंद है"; }
+html[lang="hi"] .wa-note::after { content: "राइटर कृपया मैसेज न करें।"; }
 @media (max-width: 520px) { .wa-note { right: 78px; bottom: 19px; max-width: calc(100vw - 162px); padding: 6px 9px; font-size: 11.5px; } }
 @media print { .wa-note { display: none; } }
