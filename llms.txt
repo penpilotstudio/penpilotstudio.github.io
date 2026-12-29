@@ -25,6 +25,7 @@
 - Online assignment & report typing and formatting (customer's content, Word / PDF ready to upload; no answers, no online tests): https://penpilotstudio.github.io/assignment-typing-formatting/
 - Pricing & offers: https://penpilotstudio.github.io/pricing/
 - Real sample pages and free PDF downloads (Class 12 Maths lab activities, Class 12 Physics activity + practical files, Basic Electrical Engineering file, a hand-drawn chart): https://penpilotstudio.github.io/samples/
+- Free Class 12 PCM practical file reference PDFs, CBSE 2026-27 topics (typed, not official): https://penpilotstudio.github.io/class-12-practical-file-pdf/
 - Practical file format guide: https://penpilotstudio.github.io/practical-file-format/
 - Local: Baghpat https://penpilotstudio.github.io/baghpat/ · Meerut https://penpilotstudio.github.io/meerut/ · Delhi NCR https://penpilotstudio.github.io/delhi-ncr/
 - Hindi: https://penpilotstudio.github.io/hindi/
