@@ -838,3 +838,21 @@ html[lang="hi"] .wa-note::before { content: "भर्ती बंद है"; 
 html[lang="hi"] .wa-note::after { content: "राइटर कृपया मैसेज न करें।"; }
 @media (max-width: 520px) { .wa-note { right: 78px; bottom: 19px; max-width: calc(100vw - 162px); padding: 6px 9px; font-size: 11.5px; } }
 @media print { .wa-note { display: none; } }
+/* "Class 12 PDFs" in the header: pill from 721px up, full-width bar under the header on phones */
+.nav a.nav-pdf:not(.btn) { display: inline-block; color: var(--accent); font-weight: 600; border: 1.5px solid var(--accent); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+.nav a.nav-pdf:hover, .nav a.nav-pdf[aria-current="page"] { color: var(--ink); background: var(--accent); }
+.mobile-menu a.nav-pdf:not(.btn) { color: var(--accent); font-weight: 600; }
+.pdf-bar { display: none; }
+/* tablets: menu button instead of squeezed links */
+@media (max-width: 1023px) and (min-width: 721px) {
+  .nav a:not(.btn):not(.nav-pdf) { display: none; }
+  .menu-toggle, .mobile-menu { display: block; }
+  .nav { gap: 14px; }
+  .nav .btn, .logo { white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  .nav a.nav-pdf:not(.btn) { display: none; }
+  .pdf-bar { display: block; padding: 9px 16px; background: var(--accent); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; }
+  .pdf-bar::after { content: " \2192"; }
+  .menu-open .pdf-bar { display: none; }
+}
